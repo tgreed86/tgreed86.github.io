@@ -38,8 +38,12 @@ const projects = [
     label: 'Prior Work',
     title: 'CLAS and CLAS12 analysis infrastructure',
     description:
-      'Detector calibration, kinematic reconstruction, covariance modeling, and high-throughput analysis tools from experimental nuclear physics research.',
+      'Developed Java algorithms to correct drift chamber misalignments in CLAS12, alongside work on kinematic reconstruction, covariance modeling, and analysis workflows. The drift chamber alignment software is available in Jefferson Lab’s shared repository.',
     status: 'Domain foundation',
+    link: {
+      label: 'Drift chamber alignment code on GitHub',
+      href: 'https://github.com/JeffersonLab/clas12alignment/tree/master/dc',
+    },
   },
 ];
 ---
@@ -58,7 +62,10 @@ const projects = [
           <article class="project-card">
             <p class="card-label">{project.label}</p>
             <h2>{project.title}</h2>
-            <p>{project.description}</p>
+            <p>
+              {project.description}
+              {project.link && <span class="resource-links"><a href={project.link.href}>{project.link.label}</a></span>}
+            </p>
             <span class="project-status">{project.status}</span>
           </article>
         ))
