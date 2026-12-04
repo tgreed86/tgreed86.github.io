@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import ResearchGallery from '../components/ResearchGallery.astro';
 
 const title = 'Projects';
 const description = 'Selected software and research projects by Trevor Reed.';
@@ -8,6 +9,7 @@ const description = 'Selected software and research projects by Trevor Reed.';
 const projects = [
   {
     title: 'GNN-based CFD surrogate modeling',
+    showGallery: true,
     description:
       'Developing graph representations of CFD simulations and training GNNs with PDE and conservation constraints. The goal is to reproduce numerical simulation results at a fraction of the computational cost.',
   },
@@ -61,6 +63,7 @@ const projectGroups = [
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               {project.update && <p>{project.update}</p>}
+              {project.showGallery && <ResearchGallery />}
               {project.link && <div class="resource-links"><a href={project.link.href}>{project.link.label}</a></div>}
             </article>
           ))}

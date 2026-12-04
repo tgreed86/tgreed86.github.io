@@ -1,0 +1,86 @@
+---
+const figures = [
+  {
+    name: 'gnn-energy-comparison',
+    title: 'Energy field: prediction and simulation',
+    alt: 'Animated energy fields with the GNN prediction on the left and simulation ground truth on the right.',
+    width: 1400,
+    height: 700,
+  },
+  {
+    name: 'gnn-energy-detail',
+    title: 'Energy field: moving region of interest',
+    alt: 'Animated close-up comparing predicted energy with simulation ground truth in a moving region of interest.',
+    width: 1400,
+    height: 700,
+  },
+  {
+    name: 'gnn-adaptive-mesh',
+    title: 'Adaptive mesh evolution',
+    alt: 'Animated computational mesh showing how local refinement changes over time.',
+    width: 650,
+    height: 650,
+  },
+];
+---
+
+<div class="research-gallery" data-research-gallery>
+  <div class="gallery-heading">
+    <div>
+      <h4>GNN predictions and runtime re-meshing</h4>
+      <p>Energy-field predictions compared with simulation ground truth, alongside the evolving computational mesh.</p>
+    </div>
+    <div class="gallery-controls" hidden>
+      <button type="button" data-gallery-play>Play animations</button>
+      <button type="button" data-gallery-still hidden>Show still images</button>
+    </div>
+  </div>
+  <div class="research-figures">
+    {figures.map((figure) => (
+      <figure class:list={['research-figure', { 'mesh-figure': figure.width === figure.height }]}>
+        <a href={`/images/research/${figure.name}.gif`} aria-label={`Open full-size animation: ${figure.title}`}>
+          <img src={`/images/research/${figure.name}-still.webp`} data-animation={`/images/research/${figure.name}.gif`} data-still={`/images/research/${figure.name}-still.webp`} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
+        </a>
+        <figcaption>{figure.title}</figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-research-gallery]').forEach((gallery) => {
+    const play = gallery.querySelector<HTMLButtonElement>('[data-gallery-play]')!;
+    const still = gallery.querySelector<HTMLButtonElement>('[data-gallery-still]')!;
+    const images = gallery.querySelectorAll<HTMLImageElement>('[data-animation]');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let started = false;
+
+    const showStill = () => {
+      images.forEach((img) => { img.src = img.dataset.still!; });
+      play.textContent = 'Play animations';
+      still.hidden = true;
+    };
+    const animate = () => {
+      const replay = started ? `?replay=${Date.now()}` : '';
+      images.forEach((img) => { img.src = img.dataset.animation! + replay; });
+      started = true;
+      play.textContent = 'Replay animations';
+      still.hidden = false;
+    };
+
+    gallery.querySelector<HTMLElement>('.gallery-controls')!.hidden = false;
+    play.addEventListener('click', animate);
+    still.addEventListener('click', showStill);
+    motion.addEventListener('change', (event) => { if (event.matches) showStill(); });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          if (!motion.matches && !started) animate();
+          observer.disconnect();
+        }
+      }, { threshold: 0.15 });
+      observer.observe(gallery);
+    }
+  });
+</script>
