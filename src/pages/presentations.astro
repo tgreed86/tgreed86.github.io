@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { presentations } from '../data/presentations';
+
+const title = 'Presentations';
+const description = 'Conference presentations by Trevor Reed, with slides and meeting programs for scientific machine learning and nuclear physics talks.';
+---
+
+<BaseLayout {title} {description}>
+  <div class="container narrow">
+    <PageHeader eyebrow="Presentations" title="Talks and presentations." description="Conference and collaboration talks on machine learning for physics, research software, and experimental nuclear physics." />
+    <section class="talk-list" aria-label="Public talks">
+      {presentations.map((talk) => (
+        <article class="publication-item">
+          <p class="card-label">{talk.date}</p>
+          <h2>{talk.title}</h2>
+          <p class="venue">{talk.venue}</p>
+          <p>{talk.location}</p>
+          {talk.links.length > 0 ? <div class="resource-links">{talk.links.map((link) => <a href={link.href}>{link.label}<span class="sr-only">: {talk.title}, {talk.date}</span></a>)}</div> : <p class="pub-note">Slides not currently linked.</p>}
+        </article>
+      ))}
+    </section>
+  </div>
+</BaseLayout>

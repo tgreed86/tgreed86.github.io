@@ -10,22 +10,29 @@ const projects = [
     label: 'Current Focus',
     title: 'GNN-based CFD surrogate modeling',
     description:
-      'Training graph neural networks on physics simulation data to reproduce fluid dynamics behavior at inference speeds far below traditional numerical solvers.',
+      'Developing graph representations of CFD simulations and training GNNs with PDE and conservation constraints. The goal is to reproduce numerical simulation results at a fraction of the computational cost.',
     status: 'Active research',
   },
   {
     label: 'Scientific ML',
-    title: 'Simulation dataset pipelines',
+    title: 'Hybrid solvers for hypersonic bicone simulations',
     description:
-      'Converting CFD and PDE solver output into graph-structured machine learning datasets with reproducible preprocessing, batching, validation, and rollout diagnostics.',
+      'Combining classical numerical solvers with neural networks for hypersonic bicone simulations. This UVA postdoctoral work aims to integrate hybrid architectures into the full simulation pipeline.',
     status: 'Active research',
   },
   {
     label: 'Modeling',
-    title: 'Neural methods for physics observables',
+    title: 'Autoencoders for partial-wave analysis',
     description:
-      'Applying autoencoder, variational, and graph-based architectures to compress, reconstruct, and infer structure in high-dimensional scientific data.',
-    status: 'Method development',
+      'Used autoencoders and variational autoencoders during my FIU postdoc to compress and reconstruct reaction datasets and investigate partial-wave structure. Presented this work at the 2025 AI for Hadron Spectroscopy meeting.',
+    status: 'FIU postdoc',
+  },
+  {
+    label: 'Research Software',
+    title: 'A(i)DAPT simulation workflows',
+    description:
+      'Contributed to a modular deep learning software stack with Jefferson Lab data scientists to streamline, generalize, and optimize workflows for reanalyzing CLAS experiments. Presented the stack at the 2025 AI for Hadron Spectroscopy meeting.',
+    status: 'Jefferson Lab',
   },
   {
     label: 'Prior Work',
@@ -57,5 +64,6 @@ const projects = [
         ))
       }
     </section>
+    <div class="resource-links section-nav"><a href="/publications/">Related publications</a><a href="/presentations/">Project presentations and slides</a></div>
   </div>
 </BaseLayout>

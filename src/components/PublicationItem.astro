@@ -4,9 +4,10 @@ interface Props {
   authors: string;
   venue: string;
   note?: string;
+  links?: { label: string; href: string }[];
 }
 
-const { title, authors, venue, note } = Astro.props;
+const { title, authors, venue, note, links = [] } = Astro.props;
 ---
 
 <article class="publication-item">
@@ -14,4 +15,5 @@ const { title, authors, venue, note } = Astro.props;
   <p class="authors">{authors}</p>
   <p class="venue">{venue}</p>
   {note && <p class="pub-note">{note}</p>}
+  {links.length > 0 && <div class="resource-links">{links.map((link) => <a href={link.href}>{link.label}<span class="sr-only">: {title}</span></a>)}</div>}
 </article>

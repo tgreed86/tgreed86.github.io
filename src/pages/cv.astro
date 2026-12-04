@@ -1,49 +1,82 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-
 const title = 'CV';
-const description = 'Professional background for Trevor Reed in data science, scientific machine learning, and physics.';
+const description = 'Education, research experience, teaching, service, and technical skills of Trevor Reed, a postdoctoral associate at the University of Virginia School of Data Science.';
 ---
 
 <BaseLayout {title} {description}>
   <div class="container narrow">
-    <PageHeader
-      eyebrow="CV"
-      title="Scientific machine learning, data science, and physics."
-      description="A concise web summary of my current postdoctoral focus, Ph.D. training, and technical background. A downloadable CV will be added once the public version is finalized."
-    />
-
-    <section class="timeline" aria-label="Professional background preview">
-      <article>
-        <span>Current</span>
-        <h2>Data Science Postdoctoral Researcher</h2>
-        <p>Developing graph neural network surrogate models for CFD and physics simulation workflows, with emphasis on fast inference, robust evaluation, and reproducible scientific ML pipelines.</p>
-      </article>
-      <article>
-        <span>Prior postdoctoral work</span>
-        <h2>Experimental Nuclear Physics Researcher</h2>
-        <p>Applied machine learning and computational analysis methods to nuclear physics problems, building on collaboration-scale detector and simulation experience.</p>
-      </article>
-      <article>
-        <span>2024</span>
-        <h2>Ph.D. in Physics</h2>
-        <p>Dissertation research on Λ(1405) photoproduction using CLAS g12 data.</p>
-      </article>
-      <article>
-        <span>2017–2020</span>
-        <h2>Teaching Assistant</h2>
-        <p>Introductory physics laboratory instruction, office hours, grading, and student support.</p>
-      </article>
+    <PageHeader eyebrow="CV" title="Experience and education." description="Data science postdoctoral associate at the University of Virginia, with a Ph.D. in Physics and research spanning scientific machine learning, simulation, and experimental nuclear physics." />
+    <nav class="resource-links section-nav" aria-label="CV sections">
+      <a href="#experience">Research experience</a><a href="#education">Education</a><a href="#skills">Technical skills</a><a href="#teaching">Teaching and service</a>
+    </nav>
+    <section class="cv-section" aria-labelledby="experience">
+      <h2 id="experience">Research experience</h2>
+      <div class="timeline">
+        <article>
+          <span>August 2025 - Present · Charlottesville, VA</span>
+          <h3>Postdoctoral Associate</h3>
+          <p class="venue">University of Virginia · School of Data Science</p>
+          <ul class="detail-list">
+            <li>Develop graph representations of CFD simulations and build, train, and validate graph neural networks.</li>
+            <li>Incorporate PDE and conservation constraints into neural models to improve their predictions.</li>
+            <li>Implement hybrid architectures combining classical numerical solvers and neural networks for hypersonic bicone simulations, with the goal of integrating them into the full simulation pipeline.</li>
+          </ul>
+        </article>
+        <article>
+          <span>June 2024 - August 2025 · Miami, FL</span>
+          <h3>Postdoctoral Associate</h3>
+          <p class="venue">Florida International University · Department of Physics</p>
+          <ul class="detail-list">
+            <li>Used autoencoders and variational autoencoders to compress and reconstruct nuclear and particle reaction datasets and investigate partial-wave structure.</li>
+            <li>Collaborated with Jefferson Lab's data science group on deep learning approaches to reanalyzing experimental data.</li>
+            <li>Mentored graduate students in the experimental nuclear physics group.</li>
+          </ul>
+        </article>
+        <article>
+          <span>May 2020 - August 2025 · Newport News, VA / Remote</span>
+          <h3>CLAS Collaboration research</h3>
+          <p class="venue">Jefferson Lab · Work through FIU as a graduate student and postdoc</p>
+          <ul class="detail-list">
+            <li>Developed deep learning workflows in Python, TensorFlow, and Keras for simulation studies, using CUDA for GPU training.</li>
+            <li>Built Java algorithms to correct detector subsystem misalignments in the CLAS12 spectrometer.</li>
+            <li>Developed a C++ framework for modeling detector covariance matrices to support kinematic fitting and improve measurement accuracy.</li>
+            <li>Worked on site from September 2022 through December 2023, with remote collaboration before and afterward.</li>
+          </ul>
+        </article>
+        <article>
+          <span>January 2021 - April 2024 · Miami, FL</span>
+          <h3>Research Assistant</h3>
+          <p class="venue">Florida International University</p>
+          <p>Used Python, C++, Java, and SLURM to run large simulation and analysis workloads. Authored peer-reviewed research and presented results at conferences.</p>
+        </article>
+      </div>
     </section>
-
-    <div class="notice-box">
-      <h2>Core technical strengths</h2>
-      <p>
-        Scientific machine learning, graph neural networks, CFD/PDE surrogate modeling, simulation
-        data pipelines, Python, PyTorch, C++, ROOT, high-performance computing, and physics-driven
-        model evaluation.
-      </p>
-    </div>
+    <section class="cv-section" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="timeline">
+        <article><span>April 2024</span><h3>Ph.D. in Physics</h3><p class="venue">Florida International University · Miami, FL</p><p>Dissertation: Cross-Section Measurements of Λ(1405) Photoproduction from CLAS g12 Data. Advisor: Dr. Brian Raue.</p><a href="https://www.jlab.org/Hall-B/general/thesis/TReed_thesis.pdf">Read dissertation (PDF)</a></article>
+        <article><span>April 2018</span><h3>B.S. in Physics, Magna Cum Laude</h3><p>Florida International University · Miami, FL</p></article>
+      </div>
+    </section>
+    <section class="cv-section" aria-labelledby="skills">
+      <h2 id="skills">Technical skills</h2>
+      <dl class="skills-list">
+        <div><dt>Scientific machine learning</dt><dd>Graph, convolutional, and recurrent neural networks; hybrid models; autoencoders and variational autoencoders; physics constraints; shock-containing datasets; GPU training.</dd></div>
+        <div><dt>Languages and systems</dt><dd>Python, C++, Java, SQLite, Linux, GitHub, CUDA, and SLURM.</dd></div>
+        <div><dt>Scientific software</dt><dd>PyTorch, TensorFlow, Keras, NumPy, SciPy, Pandas, Matplotlib, and ROOT.</dd></div>
+        <div><dt>Data analysis</dt><dd>Large datasets, fitting, simulations, error analysis, bootstrapping, interpolation, and covariance modeling.</dd></div>
+        <div><dt>Research tools</dt><dd>Claude Code and Codex for LLM-assisted coding and agent workflows.</dd></div>
+      </dl>
+    </section>
+    <section class="cv-section" aria-labelledby="teaching">
+      <h2 id="teaching">Teaching and service</h2>
+      <div class="timeline">
+        <article><span>August 2017 - December 2020</span><h3>Teaching Assistant · FIU</h3><p>Led weekly introductory physics labs, held office hours, graded assignments, and provided student feedback.</p></article>
+        <article><h3>CLAS Service Work Committee</h3><p>Reviewed institutional contributions to collaboration service tasks, including detector calibration and alignment.</p><p>Term member of the CLAS Collaboration, 2021-2025.</p></article>
+      </div>
+    </section>
+    <div class="resource-links section-nav"><a href="/publications/">Full publication list</a><a href="/presentations/">Talks and slides</a><a href="/contact/">Contact</a></div>
   </div>
 </BaseLayout>
