@@ -2,14 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 const title = 'CV';
-const description = 'Education, research experience, teaching, service, and technical skills of Trevor Reed, a postdoctoral associate at the University of Virginia School of Data Science.';
+const description = 'Education, research experience, leadership, teaching, service, and technical skills of Trevor Reed, a postdoctoral associate at the University of Virginia School of Data Science.';
 ---
 
 <BaseLayout {title} {description}>
   <div class="container narrow">
     <PageHeader eyebrow="CV" title="Experience and education." description="Data science postdoctoral associate at the University of Virginia, with a Ph.D. in Physics and research spanning scientific machine learning, simulation, and experimental nuclear physics." />
     <nav class="resource-links section-nav" aria-label="CV sections">
-      <a href="#experience">Research experience</a><a href="#education">Education</a><a href="#skills">Technical skills</a><a href="#teaching">Teaching and service</a>
+      <a href="#experience">Research experience</a><a href="#education">Education</a><a href="#skills">Technical skills</a><a href="#teaching">Leadership, teaching and service</a>
     </nav>
     <section class="cv-section" aria-labelledby="experience">
       <h2 id="experience">Research experience</h2>
@@ -71,8 +71,15 @@ const description = 'Education, research experience, teaching, service, and tech
       </dl>
     </section>
     <section class="cv-section" aria-labelledby="teaching">
-      <h2 id="teaching">Teaching and service</h2>
+      <h2 id="teaching">Leadership, teaching and service</h2>
       <div class="timeline">
+        <article>
+          <span>September 30 - October 1, 2026 · Charlottesville, VA</span>
+          <h3>Primary Organizer · PSAAP IV SAGEST Center Annual Review</h3>
+          <p class="venue">University of Virginia · SAGEST Center</p>
+          <p>Led the organization of the center's annual review under the Predictive Science Academic Alliance Program (PSAAP), overseeing meeting planning, logistics, agenda development, and participant outreach and coordination.</p>
+          <div class="resource-links"><a href="https://sagest.virginia.edu/important-dates/psaap-iv-sagest-center-annual-review">Meeting details and agenda</a></div>
+        </article>
         <article><span>August 2017 - December 2020</span><h3>Teaching Assistant · FIU</h3><p>Led weekly introductory physics labs, held office hours, graded assignments, and provided student feedback.</p></article>
         <article><h3>CLAS Service Work Committee</h3><p>Reviewed institutional contributions to collaboration service tasks, including detector calibration and alignment.</p><p>Term member of the CLAS Collaboration, 2021-2025.</p></article>
       </div>

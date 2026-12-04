@@ -17,7 +17,7 @@ const description = 'Conference presentations by Trevor Reed, with slides and me
           <h2>{talk.title}</h2>
           <p class="venue">{talk.venue}</p>
           <p>{talk.location}</p>
-          {talk.links.length > 0 ? <div class="resource-links">{talk.links.map((link) => <a href={link.href}>{link.label}<span class="sr-only">: {talk.title}, {talk.date}</span></a>)}</div> : <p class="pub-note">Slides not currently linked.</p>}
+          {talk.links.length > 0 && <div class="resource-links">{talk.links.map((link) => <a href={link.href}>{link.label}<span class="sr-only">: {talk.title}, {talk.date}</span></a>)}</div>}
         </article>
       ))}
     </section>
