@@ -5,7 +5,7 @@ import ResearchCard from '../components/ResearchCard.astro';
 
 const title = 'Research';
 const description =
-  'Research areas for Trevor Reed in graph neural network surrogate modeling, CFD, and scientific machine learning for physics simulation.';
+  'Trevor Reed develops graph neural network surrogates for CFD and hybrid neural network-numerical solvers for hypersonic flows.';
 ---
 
 <BaseLayout {title} {description}>
@@ -13,28 +13,28 @@ const description =
     <PageHeader
       eyebrow="Research"
       title="Scientific machine learning for fast physics simulation."
-      description="My current work focuses on graph neural networks trained on CFD and PDE simulation data, aiming to reproduce the behavior of traditional numerical solvers with substantially lower evaluation cost."
+      description="My current research at the University of Virginia combines graph neural network surrogates for computational fluid dynamics (CFD) with hybrid models that couple neural networks and classical numerical solvers. I develop these approaches to accelerate physics simulations, including hypersonic flow around bicone geometries, while incorporating PDE and conservation constraints to improve model predictions."
     />
 
     <section class="content-section">
       <div class="card-grid two">
         <ResearchCard
-          label="Program 01"
+          label="Surrogate Modeling"
           title="GNN surrogate models for CFD"
           description="Mesh-aware and graph-based models for learning fluid dynamics from simulation trajectories, with attention to rollout quality, boundary behavior, and physically meaningful error metrics."
         />
         <ResearchCard
-          label="Program 02"
+          label="Hybrid Simulation"
           title="Hybrid solvers for hypersonic flows"
           description="Combining classical numerical solvers and neural networks for hypersonic bicone simulations, with the goal of integrating hybrid architectures into the full simulation pipeline."
         />
         <ResearchCard
-          label="Program 03"
+          label="Physics Constraints"
           title="PDE and conservation constraints"
           description="Incorporating physical constraints into GNN models and investigating directionality and conservation in graph neural PDE solvers. A lead-author manuscript was submitted to APL Machine Learning in 2026."
         />
         <ResearchCard
-          label="Program 04"
+          label="Research Background"
           title="Experimental physics foundation"
           description="Prior work in hadronic and nuclear physics provides deep experience with noisy scientific data, detector effects, covariance modeling, and computational analysis at collaboration scale."
         />
