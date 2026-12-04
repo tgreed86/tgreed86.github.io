@@ -7,44 +7,40 @@ const description = 'Selected software and research projects by Trevor Reed.';
 
 const projects = [
   {
-    label: 'Current Focus',
     title: 'GNN-based CFD surrogate modeling',
     description:
       'Developing graph representations of CFD simulations and training GNNs with PDE and conservation constraints. The goal is to reproduce numerical simulation results at a fraction of the computational cost.',
-    status: 'Active research',
   },
   {
-    label: 'Scientific ML',
     title: 'Hybrid solvers for hypersonic bicone simulations',
     description:
       'Combining classical numerical solvers with neural networks for hypersonic bicone simulations. This UVA postdoctoral work aims to integrate hybrid architectures into the full simulation pipeline.',
-    status: 'Active research',
   },
   {
-    label: 'Modeling',
     title: 'Autoencoders for partial-wave analysis',
     description:
       'Used autoencoders and variational autoencoders during my FIU postdoc to compress and reconstruct reaction datasets and investigate partial-wave structure. Presented this work at the 2025 AI for Hadron Spectroscopy meeting.',
-    status: 'FIU postdoc',
+    update: 'The group remains active and is working toward a research paper. Since leaving FIU, I have continued to support the project in an advisory role.',
   },
   {
-    label: 'Research Software',
     title: 'A(i)DAPT simulation workflows',
     description:
       'Contributed to a modular deep learning software stack with Jefferson Lab data scientists to streamline, generalize, and optimize workflows for reanalyzing CLAS experiments. Presented the stack at the 2025 AI for Hadron Spectroscopy meeting.',
-    status: 'Jefferson Lab',
   },
   {
-    label: 'Prior Work',
     title: 'CLAS and CLAS12 analysis infrastructure',
     description:
       'Developed Java algorithms to correct drift chamber misalignments in CLAS12, alongside work on kinematic reconstruction, covariance modeling, and analysis workflows. The drift chamber alignment software is available in Jefferson Lab’s shared repository.',
-    status: 'Domain foundation',
     link: {
       label: 'Drift chamber alignment code on GitHub',
       href: 'https://github.com/JeffersonLab/clas12alignment/tree/master/dc',
     },
   },
+];
+
+const projectGroups = [
+  { id: 'current-research', title: 'Current Research', projects: projects.slice(0, 2) },
+  { id: 'prior-work', title: 'Prior Work', projects: projects.slice(2) },
 ];
 ---
 
@@ -56,21 +52,21 @@ const projects = [
       description="A focused view of current GNN and simulation-acceleration work, with prior experimental physics software included as evidence of domain depth and production research habits."
     />
 
-    <section class="project-list" aria-label="Selected projects">
-      {
-        projects.map((project) => (
-          <article class="project-card">
-            <p class="card-label">{project.label}</p>
-            <h2>{project.title}</h2>
-            <p>
-              {project.description}
-              {project.link && <span class="resource-links"><a href={project.link.href}>{project.link.label}</a></span>}
-            </p>
-            <span class="project-status">{project.status}</span>
-          </article>
-        ))
-      }
-    </section>
+    {projectGroups.map((group) => (
+      <section class="project-group" aria-labelledby={group.id}>
+        <h2 class="eyebrow" id={group.id}>{group.title}</h2>
+        <div class="project-list">
+          {group.projects.map((project) => (
+            <article class="project-card">
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              {project.update && <p>{project.update}</p>}
+              {project.link && <div class="resource-links"><a href={project.link.href}>{project.link.label}</a></div>}
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
     <div class="resource-links section-nav"><a href="/publications/">Related publications</a><a href="/presentations/">Project presentations and slides</a></div>
   </div>
 </BaseLayout>
