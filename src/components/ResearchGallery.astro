@@ -2,7 +2,8 @@
 const figures = [
   {
     name: 'gnn-energy-comparison',
-    title: 'Energy field: prediction and simulation',
+    title: 'Energy field: prediction (left) and simulation (right)',
+    largeCaption: true,
     alt: 'Animated energy fields with the GNN prediction on the left and simulation ground truth on the right.',
     width: 1400,
     height: 700,
@@ -10,6 +11,7 @@ const figures = [
   {
     name: 'gnn-energy-detail',
     title: 'Energy field: moving region of interest',
+    largeCaption: false,
     alt: 'Animated close-up comparing predicted energy with simulation ground truth in a moving region of interest.',
     width: 1400,
     height: 700,
@@ -17,6 +19,7 @@ const figures = [
   {
     name: 'gnn-adaptive-mesh',
     title: 'Adaptive mesh evolution',
+    largeCaption: true,
     alt: 'Animated computational mesh showing how local refinement changes over time.',
     width: 650,
     height: 650,
@@ -41,7 +44,7 @@ const figures = [
         <a href={`/images/research/${figure.name}.gif`} aria-label={`Open full-size animation: ${figure.title}`}>
           <img src={`/images/research/${figure.name}-still.webp`} data-animation={`/images/research/${figure.name}.gif`} data-still={`/images/research/${figure.name}-still.webp`} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
         </a>
-        <figcaption>{figure.title}</figcaption>
+        <figcaption class:list={{ 'large-caption': figure.largeCaption }}>{figure.title}</figcaption>
       </figure>
     ))}
   </div>
@@ -57,14 +60,13 @@ const figures = [
 
     const showStill = () => {
       images.forEach((img) => { img.src = img.dataset.still!; });
-      play.textContent = 'Play animations';
+      play.hidden = false;
       still.hidden = true;
     };
     const animate = () => {
-      const replay = started ? `?replay=${Date.now()}` : '';
-      images.forEach((img) => { img.src = img.dataset.animation! + replay; });
+      images.forEach((img) => { img.src = img.dataset.animation!; });
       started = true;
-      play.textContent = 'Replay animations';
+      play.hidden = true;
       still.hidden = false;
     };
 
