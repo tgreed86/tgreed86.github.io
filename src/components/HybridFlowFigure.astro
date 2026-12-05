@@ -1,0 +1,23 @@
+---
+import ResearchGallery from './ResearchGallery.astro';
+
+interface Props {
+  headingLevel?: 'h3' | 'h4';
+}
+const { headingLevel = 'h4' } = Astro.props;
+const figures = [{
+  name: 'hybrid-bicone-density',
+  title: 'Density: prediction (left), simulation (center), and error (right)',
+  largeCaption: true,
+  alt: 'Animated Mach 4 bicone flow comparing hybrid solver density predictions on the left, numerical simulation in the center, and prediction error on the right.',
+  width: 1260,
+  height: 351,
+}];
+---
+
+<ResearchGallery
+  {figures}
+  {headingLevel}
+  heading="Mach 4 bicone flow"
+  summary="Density evolution from a hybrid neural and numerical solver, compared with the reference simulation."
+/>

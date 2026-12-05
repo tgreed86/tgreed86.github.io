@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResearchCard from '../components/ResearchCard.astro';
+import HybridFlowFigure from '../components/HybridFlowFigure.astro';
 
 const title = 'Trevor Reed';
 const description =
@@ -32,6 +33,13 @@ const description =
         Scientific machine learning for fast, simulation-trained models of complex physical systems.
       </figcaption>
     </figure>
+  </section>
+
+  <section class="container research-preview" aria-labelledby="preview-title">
+    <p class="eyebrow">Current Research</p>
+    <h2 id="preview-title">Hybrid neural and numerical simulation.</h2>
+    <HybridFlowFigure headingLevel="h3" />
+    <div class="resource-links"><a href="/projects/#hybrid-solvers">Explore the hybrid solver project</a></div>
   </section>
 
   <section class="container split-panel" aria-labelledby="about-title">

@@ -1,5 +1,21 @@
 ---
-const figures = [
+interface Figure {
+  name: string;
+  title: string;
+  largeCaption: boolean;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+interface Props {
+  figures?: Figure[];
+  heading?: string;
+  summary?: string;
+  headingLevel?: 'h3' | 'h4';
+}
+
+const defaultFigures: Figure[] = [
   {
     name: 'gnn-energy-comparison',
     title: 'Energy field: prediction (left) and simulation (right)',
@@ -25,13 +41,20 @@ const figures = [
     height: 650,
   },
 ];
+
+const {
+  figures = defaultFigures,
+  heading = 'GNN predictions and runtime re-meshing',
+  summary = 'Energy-field predictions compared with simulation ground truth, alongside the evolving computational mesh.',
+  headingLevel: Heading = 'h4',
+} = Astro.props;
 ---
 
-<div class="research-gallery" data-research-gallery>
+<div class:list={['research-gallery', { 'single-figure-gallery': figures.length === 1 }]} data-research-gallery>
   <div class="gallery-heading">
     <div>
-      <h4>GNN predictions and runtime re-meshing</h4>
-      <p>Energy-field predictions compared with simulation ground truth, alongside the evolving computational mesh.</p>
+      <Heading>{heading}</Heading>
+      <p>{summary}</p>
     </div>
     <div class="gallery-controls" hidden>
       <button type="button" data-gallery-play>Play animations</button>
