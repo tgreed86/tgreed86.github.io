@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ResearchCard from '../components/ResearchCard.astro';
 import HybridFlowFigure from '../components/HybridFlowFigure.astro';
 
 const title = 'Trevor Reed';
@@ -14,8 +13,8 @@ const description =
       <p class="eyebrow">Data Science Postdoc · Scientific Machine Learning</p>
       <h1 id="page-title">Trevor Reed</h1>
       <p class="hero-lede">
-        My work focuses on graph neural network surrogates and hybrid neural network-solver models for CFD and physics simulations, with the
-        goal of reproducing high-fidelity numerical results in a fraction of the runtime.
+        I develop graph neural network surrogates and hybrid neural and numerical solvers to accelerate
+        computational fluid dynamics simulations.
       </p>
       <div class="hero-actions" aria-label="Primary actions">
         <a class="button primary" href="/research/">Research focus</a>
@@ -45,39 +44,12 @@ const description =
   <section class="container split-panel" aria-labelledby="about-title">
     <div><p class="eyebrow">About</p><h2 id="about-title">Data science grounded in physics.</h2></div>
     <div>
-      <p>I am a Postdoctoral Associate in the University of Virginia School of Data Science,
-        where I develop graph neural networks and hybrid numerical-neural solvers for computational
-        fluid dynamics. My work incorporates PDE and conservation constraints, including applications
-        to hypersonic bicone simulations.</p>
-      <p>I earned my Ph.D. in Physics at Florida International University in 2024 and remained
-        there as a postdoc until August 2025. Through the CLAS Collaboration at Jefferson Lab,
-        I worked on generative simulation, autoencoders for partial-wave analysis, detector
-        alignment, and kinematic fitting.</p>
+      <p>I am a Postdoctoral Associate in the University of Virginia School of Data Science.
+        I earned my Ph.D. in Physics at Florida International University in 2024, then worked
+        there as a postdoc before joining UVA in August 2025. Collaboration with Jefferson Lab's
+        Data Science Department connected my experimental physics background with deep learning
+        for simulation and data analysis.</p>
       <div class="resource-links"><a href="/cv/">Experience and education</a><a href="/publications/">Publications</a><a href="/presentations/">Talks and slides</a></div>
-    </div>
-  </section>
-
-  <section class="container section-grid" aria-labelledby="focus-title">
-    <div class="section-heading">
-      <p class="eyebrow">Research Profile</p>
-      <h2 id="focus-title">Scientific ML for physics simulation and accelerated modeling.</h2>
-    </div>
-    <div class="card-grid three">
-      <ResearchCard
-        label="Current Work"
-        title="GNN surrogates for CFD"
-        description="Training mesh- and graph-based neural models on simulation data to approximate fluid dynamics fields, rollouts, and derived observables."
-      />
-      <ResearchCard
-        label="Methods"
-        title="Physics-aware ML pipelines"
-        description="Simulation dataset generation, graph construction, model validation, uncertainty checks, and HPC workflows for scientific machine learning."
-      />
-      <ResearchCard
-        label="Foundation"
-        title="Domain-trained scientist"
-        description="Ph.D.-level training in experimental nuclear physics, large-scale data analysis, detector workflows, and computational research software."
-      />
     </div>
   </section>
 
